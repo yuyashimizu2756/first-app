@@ -45,6 +45,8 @@
     "typescript": "~3.5.3"
   },
   "overrides": {
+    "@babel/core": "7.29.6",
+    "@babel/traverse": "7.23.2",
     "adm-zip": "0.6.1",
     "ajv": "6.14.0",
     "ansi-regex": "5.0.1",
