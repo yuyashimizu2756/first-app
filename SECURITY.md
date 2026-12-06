@@ -26,8 +26,22 @@
 | `postcss` 7.0.17 | 修正版は postcss 8 系のみ。Angular 8 の `postcss-loader` / `autoprefixer` 9 系が postcss 7 前提のため、上げるとビルドが壊れる。 |
 | `webpack-dev-server` 3.9.0 / `webpack-dev-middleware` 3.7.2 / `http-proxy-middleware` 0.19.1 | 修正版は wds 5 系。`@angular-devkit/build-angular@0.803` は wds 3 の設定 API 前提で、上げると `ng serve` が動かない。 |
 | `request` 2.88.0 | 修正版が存在しない（メンテ終了）。`less` / `protractor` / `webdriver-manager` の推移的依存で、アプリの実行時コードパスには入らない。 |
-| `sprintf-js` 1.1.2 | アドバイザリ自体が withdrawn（取り下げ）。 |
 | `uuid` 3.4.0 | 修正版は 11.x のみだが、`request` / `sockjs` / `webpack-log` が `require('uuid/v4')`（v11 で削除された deep import）を使っており、上げると `ng serve` / ビルドが壊れる。 |
+| `glob` 7.2.3 | 開発時のみ（karma coverage の依存）。修正版は glob 14 のみで、Node 20+ / ESM 前提のため karma 4 世代のプラグインから読めない。 |
+| `elliptic` 6.6.1 | 修正版が公開されていない（全バージョンが対象のアドバイザリ）。webpack 4 のブラウザ向け crypto ポリフィル経由でのみ到達し、アプリの実行時コードでは使わない。 |
+| `ip` 1.1.9 | 修正版が公開されていない。`webpack-dev-server` 3 系（ローカル開発サーバー）でのみ使用。 |
+
+`sprintf-js` のアドバイザリ（GHSA-hp3w-g68c-fv3c）は withdrawn のため、GitHub 側で
+自動的にクローズされました（手動 dismiss はしていません）。
+
+## 結果（2026-12 時点）
+
+- Dependabot open アラート: 213 件 → 0 件
+  - lockfile 更新で解消（GitHub 側で fixed / auto_dismissed）: 154 件
+  - 上表の理由で dismiss: 59 件
+- `npm audit`: 160 件（critical 24 / high 71 / moderate 55 / low 10）
+  → 75 件（critical 1 / high 25 / moderate 43 / low 6）。残りはすべて Angular 8
+  ツールチェーン（webpack 4 / postcss 7 / Angular CLI 8 の npm 内部依存）由来です。
 
 ## ビルド確認
 
