@@ -46,7 +46,8 @@
   },
   "overrides": {
     "@babel/core": "7.29.6",
-    "@babel/traverse": "7.23.2",
+    "@babel/preset-env": "7.29.17",
+    "@babel/traverse": "7.29.17",
     "adm-zip": "0.6.1",
     "ajv": "6.14.0",
     "ansi-regex": "5.0.1",
